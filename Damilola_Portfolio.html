@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damilola Odubanjo — Medical Virtual Assistant Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ── PRINT SETUP ─────────────────────────────── */
+@page { size: A4; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .no-print { display: none !important; }
+  .page { page-break-after: always; page-break-inside: avoid; }
+  .page:last-child { page-break-after: avoid; }
+  body { background: #0A0A0F; }
+}
+
+/* ── TOKENS ──────────────────────────────────── */
+:root {
+  --ink:    #0A0A0F;
+  --ink2:   #121218;
+  --ink3:   #1C1C26;
+  --gold:   #C9A84C;
+  --gold2:  #E8C96A;
+  --gold3:  #F5E0A0;
+  --white:  #FFFFFF;
+  --off:    #F5F0E8;
+  --text:   #E8E4DC;
+  --muted:  #8A8070;
+  --rule:   rgba(201,168,76,0.25);
+  --teal:   #2DD4BF;
+}
+
+/* ── RESET ───────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size: 15px; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: #0A0A0F;
+  color: var(--text);
+}
+
+/* ── SHARED PAGE SHELL ───────────────────────── */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* ── PRINT BUTTON ────────────────────────────── */
+.print-btn {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  background: var(--gold); color: var(--ink);
+  border: none; padding: 0.75rem 1.75rem;
+  font-family: 'Outfit', sans-serif; font-weight: 600;
+  font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; border-radius: 4px; box-shadow: 0 4px 24px rgba(201,168,76,0.4);
+  transition: all 0.2s;
+}
+.print-btn:hover { background: var(--gold2); transform: translateY(-2px); }
+@media screen { .page { margin-bottom: 2mm; } }
+
+/* ═══════════════════════════════════════════════
+   PAGE 1 — COVER
+═══════════════════════════════════════════════ */
+.cover {
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  position: relative;
+}
+
+/* Gold top bar */
+.cover-topbar {
+  height: 6px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2), var(--gold));
+}
+
+/* Geometric background texture */
+.cover-bg {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.cover-bg::before {
+  content: '';
+  position: absolute; top: -60mm; right: -40mm;
+  width: 180mm; height: 180mm;
+  border: 1px solid rgba(201,168,76,0.07);
+  border-radius: 50%;
+}
+.cover-bg::after {
+  content: '';
+  position: absolute; top: -30mm; right: -10mm;
+  width: 120mm; height: 120mm;
+  border: 1px solid rgba(201,168,76,0.05);
+  border-radius: 50%;
+}
+.cover-circle {
+  position: absolute; bottom: 60mm; left: -50mm;
+  width: 160mm; height: 160mm;
+  border: 1px solid rgba(201,168,76,0.04);
+  border-radius: 50%;
+}
+
+/* Gold corner accent — top right (like letterhead) */
+.corner-tr {
+  position: absolute; top: 0; right: 0;
+  width: 28mm; height: 28mm;
+  background: var(--gold);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+/* Gold corner accent — bottom left */
+.corner-bl {
+  position: absolute; bottom: 0; left: 0;
+  width: 22mm; height: 22mm;
+  background: rgba(201,168,76,0.6);
+  clip-path: polygon(0 100%, 100% 100%, 0 0);
+}
+
+/* Vertical gold rule left edge */
+.cover-rule {
+  position: absolute; top: 0; left: 18mm;
+  width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.cover-inner {
+  position: relative; z-index: 2;
+  padding: 22mm 20mm 0 22mm;
+  flex: 1; display: flex; flex-direction: column;
+}
+
+/* Monogram badge */
+.monogram {
+  width: 18mm; height: 18mm;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10mm;
+}
+.monogram span {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; color: var(--gold); font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.cover-label {
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 6mm;
+  display: flex; align-items: center; gap: 8px;
+}
+.cover-label::before {
+  content: ''; display: block; width: 20px; height: 1px; background: var(--gold);
+}
+
+.cover-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem; font-weight: 500; line-height: 1.1;
+  color: var(--white); margin-bottom: 3mm;
+}
+.cover-name em { font-style: italic; color: var(--gold2); display: block; }
+
+.cover-title {
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8mm;
+  font-weight: 400;
+}
+
+.cover-divider {
+  width: 40mm; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin-bottom: 8mm;
+}
+
+.cover-tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-style: italic;
+  color: rgba(255,255,255,0.55); line-height: 1.6;
+  max-width: 130mm; margin-bottom: 12mm;
+}
+
+/* Availability badge */
+.avail-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(201,168,76,0.4);
+  padding: 5px 14px; margin-bottom: 14mm;
+  width: fit-content;
+}
+.avail-dot {
+  width: 6px; height: 6px; background: var(--teal);
+  border-radius: 50%; animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.avail-badge span {
+  font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold3); font-weight: 500;
+}
+
+/* Cover stats row */
+.cover-stats {
+  display: flex; gap: 0;
+  border-top: 1px solid var(--rule);
+  margin-top: auto; margin-left: -22mm;
+  width: calc(100% + 22mm);
+}
+.cstat {
+  flex: 1; padding: 6mm 8mm;
+  border-right: 1px solid var(--rule);
+  text-align: center;
+}
+.cstat:last-child { border-right: none; }
+.cstat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; color: var(--gold2); line-height: 1;
+  margin-bottom: 2mm;
+}
+.cstat-lbl {
+  font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Cover bottom strip */
+.cover-strip {
+  background: var(--ink2);
+  padding: 5mm 22mm;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--rule);
+  position: relative; z-index: 2;
+}
+.cover-contact {
+  font-size: 0.62rem; color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.cover-contact strong { color: var(--gold3); font-weight: 500; }
+.cover-web {
+  font-size: 0.65rem; color: var(--gold);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════
+   INNER PAGE SHELL
+═══════════════════════════════════════════════ */
+.inner {
+  background: var(--ink);
+  position: relative;
+}
+.inner-topbar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2), transparent);
+}
+.inner-header {
+  padding: 8mm 16mm 6mm;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+.inner-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em;
+}
+.inner-logo strong { color: var(--gold); }
+.page-label {
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+.inner-body { padding: 10mm 16mm 8mm; }
+
+/* Section heading style */
+.sec-eyebrow {
+  font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 2mm;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-eyebrow::before { content:''; width:16px; height:1px; background:var(--gold); }
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: var(--white); margin-bottom: 5mm; font-weight: 400;
+}
+.sec-title em { font-style: italic; color: var(--gold2); }
+.sec-body {
+  font-size: 0.72rem; color: var(--text); line-height: 1.8;
+  font-weight: 300;
+}
+
+/* Inner footer */
+.inner-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 4mm 16mm;
+  border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--ink2);
+}
+.inner-footer span { font-size: 0.58rem; color: var(--muted); letter-spacing: 0.08em; }
+
+/* Gold rule divider */
+.gold-rule {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.1));
+  margin: 5mm 0;
+}
+
+/* ── VALUE PROPOSITION CARDS ─────────────────── */
+.vp-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3mm; margin: 5mm 0;
+}
+.vp-card {
+  background: var(--ink2);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--gold);
+  padding: 5mm;
+  position: relative;
+}
+.vp-icon { font-size: 1.2rem; margin-bottom: 2mm; }
+.vp-head {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem; color: var(--white); margin-bottom: 1.5mm; font-weight: 500;
+}
+.vp-text { font-size: 0.65rem; color: var(--muted); line-height: 1.65; }
+
+/* ── COST SAVING SECTION ─────────────────────── */
+.cost-bar {
+  background: var(--ink2); border: 1px solid var(--rule);
+  padding: 6mm; margin: 4mm 0;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 4mm;
+}
+.cost-side { }
+.cost-label {
+  font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1mm;
+}
+.cost-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; line-height: 1;
+}
+.cost-num.red { color: #E07070; }
+.cost-num.green { color: var(--teal); }
+.cost-desc { font-size: 0.62rem; color: var(--muted); margin-top: 1mm; line-height: 1.5; }
+.cost-vs {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7rem; color: var(--gold); text-align: center;
+  border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+  padding: 0 4mm; font-style: italic;
+}
+
+/* ── SERVICES LIST ───────────────────────────── */
+.service-row {
+  display: flex; align-items: flex-start; gap: 4mm;
+  padding: 3.5mm 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.service-row:last-child { border-bottom: none; }
+.service-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7rem; color: var(--gold); min-width: 6mm;
+  margin-top: 1px;
+}
+.service-name {
+  font-size: 0.72rem; color: var(--white); font-weight: 500;
+  margin-bottom: 1mm;
+}
+.service-desc { font-size: 0.63rem; color: var(--muted); line-height: 1.6; }
+
+/* ── SKILLS TAGS ─────────────────────────────── */
+.tags { display: flex; flex-wrap: wrap; gap: 2mm; margin: 3mm 0; }
+.tag {
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 2px 8px;
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold3); font-weight: 400;
+}
+
+/* ── TOOLS GRID ──────────────────────────────── */
+.tools-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm;
+  margin: 3mm 0;
+}
+.tool-box {
+  background: var(--ink2); border: 1px solid var(--rule);
+  padding: 3mm; text-align: center;
+}
+.tool-box span {
+  font-size: 0.6rem; letter-spacing: 0.06em;
+  color: var(--text); display: block;
+}
+
+/* ── BENEFITS ROW ────────────────────────────── */
+.benefits {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 3mm; margin: 4mm 0;
+}
+.benefit {
+  background: var(--ink3); border: 1px solid var(--rule);
+  padding: 4mm; text-align: center;
+}
+.benefit-icon { font-size: 1.1rem; margin-bottom: 2mm; }
+.benefit-head {
+  font-size: 0.65rem; font-weight: 600; color: var(--gold3);
+  margin-bottom: 1mm; letter-spacing: 0.04em;
+}
+.benefit-text { font-size: 0.6rem; color: var(--muted); line-height: 1.55; }
+
+/* ── QUOTE BOX ───────────────────────────────── */
+.quote-box {
+  border-left: 3px solid var(--gold);
+  padding: 4mm 5mm; margin: 4mm 0;
+  background: rgba(201,168,76,0.04);
+}
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem; font-style: italic;
+  color: rgba(255,255,255,0.7); line-height: 1.6;
+}
+
+/* ── BACK COVER ──────────────────────────────── */
+.backcover {
+  background: var(--ink2);
+  display: flex; flex-direction: column;
+  position: relative; min-height: 297mm;
+}
+.bc-top { height: 6px; background: linear-gradient(90deg, var(--gold), var(--gold2), var(--gold)); }
+.bc-corner-tr {
+  position: absolute; top: 0; right: 0;
+  width: 30mm; height: 30mm; background: var(--gold);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+.bc-corner-bl {
+  position: absolute; bottom: 0; left: 0;
+  width: 24mm; height: 24mm;
+  background: rgba(201,168,76,0.5);
+  clip-path: polygon(0 100%, 100% 100%, 0 0);
+}
+.bc-bg-circle {
+  position: absolute; bottom: 40mm; right: -60mm;
+  width: 200mm; height: 200mm;
+  border: 1px solid rgba(201,168,76,0.04); border-radius: 50%;
+}
+
+.bc-inner {
+  position: relative; z-index: 2;
+  flex: 1; display: flex; flex-direction: column;
+  padding: 22mm 20mm 14mm;
+}
+
+.bc-eyebrow {
+  font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 4mm;
+  display: flex; align-items: center; gap: 8px;
+}
+.bc-eyebrow::before { content:''; width:20px; height:1px; background:var(--gold); }
+
+.bc-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; color: var(--white); line-height: 1.2;
+  margin-bottom: 6mm; font-weight: 400;
+}
+.bc-headline em { font-style: italic; color: var(--gold2); }
+
+.bc-body {
+  font-size: 0.72rem; color: rgba(255,255,255,0.5); line-height: 1.8;
+  max-width: 130mm; margin-bottom: 10mm;
+}
+
+/* Contact block */
+.bc-contacts {
+  display: flex; flex-direction: column; gap: 3mm;
+  margin-bottom: 10mm;
+}
+.bc-contact-row {
+  display: flex; align-items: center; gap: 3mm;
+  padding: 3mm 4mm;
+  border: 1px solid rgba(201,168,76,0.2);
+  width: fit-content;
+}
+.bc-contact-icon { font-size: 0.75rem; }
+.bc-contact-text {
+  font-size: 0.68rem; color: var(--gold3); letter-spacing: 0.04em;
+}
+
+/* Platform chips */
+.bc-platforms { display: flex; gap: 3mm; flex-wrap: wrap; margin-bottom: 12mm; }
+.bc-chip {
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 3px 10px;
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bc-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 5mm;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.bc-tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem; font-style: italic; color: var(--muted);
+}
+.bc-name {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold3);
+}
+
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">⬇ Save as PDF</button>
+
+<!-- ═══════════════════════════════════
+     PAGE 1 — COVER
+════════════════════════════════════ -->
+<div class="page cover">
+  <div class="cover-topbar"></div>
+  <div class="corner-tr"></div>
+  <div class="corner-bl"></div>
+  <div class="cover-rule"></div>
+  <div class="cover-bg">
+    <div class="cover-circle"></div>
+  </div>
+
+  <div class="cover-inner">
+    <div class="monogram"><span>DO</span></div>
+
+    <div class="cover-label">Professional Portfolio</div>
+
+    <h1 class="cover-name">
+      Damilola<br>
+      <em>Odubanjo</em>
+    </h1>
+    <div class="cover-title">Medical Virtual Assistant &nbsp;·&nbsp; Remote Healthcare Administrator</div>
+
+    <div class="cover-divider"></div>
+
+    <p class="cover-tagline">
+      "Bringing clinical-grade precision to every remote engagement —
+      so your practice runs clean, your claims run clear,
+      and your team focuses on what matters most."
+    </p>
+
+    <div class="avail-badge">
+      <div class="avail-dot"></div>
+      <span>Available for Remote Engagement — Gulf &amp; UK &amp; US</span>
+    </div>
+
+    <div style="flex:1"></div>
+  </div>
+
+  <div class="cover-stats">
+    <div class="cstat">
+      <!-- <div class="cstat-num">6</div>
+      <div class="cstat-lbl">Core Services</div> -->
+    </div>
+    <div class="cstat">
+      <div class="cstat-num">40–60%</div>
+      <div class="cstat-lbl">Cost Saving vs In-House</div>
+    </div>
+    <div class="cstat">
+      <div class="cstat-num">GST / GMT</div>
+      <div class="cstat-lbl">Timezone Flexible</div>
+    </div>
+    <div class="cstat">
+      <div class="cstat-num">100%</div>
+      <div class="cstat-lbl">Remote Ready</div>
+    </div>
+  </div>
+
+  <div class="cover-strip">
+    <div class="cover-contact">
+      <strong>uche.damilynda@gmail.com</strong> &nbsp;·&nbsp;
+      WhatsApp: +234-803-247-6116
+    </div>
+    <div class="cover-web">mva.damcey.space</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PAGE 2 — WHO I AM & VALUE
+════════════════════════════════════ -->
+<div class="page inner">
+  <div class="inner-topbar"></div>
+  <div class="inner-header">
+    <div class="inner-logo"><strong>Damilola</strong> Odubanjo — MVA Portfolio</div>
+    <div class="page-label">Who I Am &amp; The Value I Bring</div>
+  </div>
+
+  <div class="inner-body">
+
+    <div class="sec-eyebrow">Professional Profile</div>
+    <h2 class="sec-title">A Specialist, Not a <em>Generalist.</em></h2>
+    <p class="sec-body" style="max-width:155mm; margin-bottom:5mm;">
+      I am a trained medical administrator specialising in the administrative processes that
+      sit between your patient's first contact and your first payment — patient intake,
+      identity verification, insurance eligibility, registration accuracy, and revenue cycle
+      documentation. I work entirely remotely, I operate across Gulf, UK, and US time zones,
+      and I bring the same clinical precision standards used by leading international health
+      systems to every engagement I take on.
+    </p>
+
+    <div class="quote-box">
+      <div class="quote-text">
+        "Most healthcare practices are not losing money because of bad clinical care.
+        They are losing it at registration — one wrong digit, one unverified insurance,
+        one missing field at a time. That is the problem I fix."
+      </div>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <div class="sec-eyebrow" style="margin-top:4mm">Why Remote — Why Me</div>
+
+    <div class="vp-grid">
+      <div class="vp-card">
+        <div class="vp-icon">🎯</div>
+        <div class="vp-head">Trained to International Standards</div>
+        <div class="vp-text">My training follows the same clinical registration frameworks used by reputable clinics — the 6-identifier verification standard, 7-step registration workflow, and CMS 1500 mandatory field compliance.</div>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon">🌍</div>
+        <div class="vp-head">Built for International Patient Populations</div>
+        <div class="vp-text">Whether your patients arrive from the UK, the Gulf, Europe, or beyond — I understand cross-border insurance systems, multilingual intake requirements, and the documentation standards that internationally accredited facilities require.</div>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon">📋</div>
+        <div class="vp-head">I Build Systems, Not Just Outputs</div>
+        <div class="vp-text">Every workflow, checklist, script, and SOP I produce is designed to be used consistently by your entire team — not just once. Reducing variability is what reduces errors.</div>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon">⚡</div>
+        <div class="vp-head">Remote Without the Remote Problems</div>
+        <div class="vp-text">Stable broadband with backup. VoIP-capable for patient-facing voice work. Secure, HIPAA-aware handling of all patient data. WhatsApp Business available for Gulf-standard communication.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="inner-footer">
+    <span>Damilola Odubanjo &nbsp;·&nbsp; Medical Virtual Assistant</span>
+    <span>mva.damcey.space &nbsp;·&nbsp; Page 2</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PAGE 3 — COST SAVING & ROI
+════════════════════════════════════ -->
+<div class="page inner">
+  <div class="inner-topbar"></div>
+  <div class="inner-header">
+    <div class="inner-logo"><strong>Damilola</strong> Odubanjo — MVA Portfolio</div>
+    <div class="page-label">The Business Case for Remote Admin</div>
+  </div>
+
+  <div class="inner-body">
+    <div class="sec-eyebrow">Cost &amp; ROI</div>
+    <h2 class="sec-title">What Hiring Me <em>Actually</em> Costs.</h2>
+    <p class="sec-body" style="margin-bottom:5mm;">
+      The question most HR managers ask is not "can this person do the work?" — it is
+      "what does this cost us versus what we have now?" Here is the honest comparison.
+    </p>
+
+    <div class="cost-bar">
+      <div class="cost-side">
+        <div class="cost-label">Full-Time In-House Admin (UK)</div>
+        <!-- <div class="cost-num red">£28–£35K</div> -->
+        <div class="cost-desc">
+          Annual salary + NI contributions + pension + sick pay
+          + holiday pay + desk space + equipment + training.
+          <!-- Total cost to employer: £34,000–£44,000/year. -->
+        </div>
+      </div>
+      <div class="cost-vs">vs</div>
+      <div class="cost-side">
+        <div class="cost-label">Remote MVA Engagement (Me)</div>
+        <!-- <div class="cost-num green">£3–£8K</div> -->
+        <div class="cost-desc">
+          Project-based or retainer. No NI. No pension.
+          No equipment. No office space.
+          <!-- Estimated annual equivalent: £3,000–£8,000/year. -->
+        </div>
+      </div>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <div class="sec-eyebrow" style="margin-top:4mm;">What You Save Beyond Salary</div>
+
+    <div class="benefits">
+      <div class="benefit">
+        <div class="benefit-icon">🏢</div>
+        <div class="benefit-head">No Overhead</div>
+        <div class="benefit-text">No desk, no equipment, no IT setup, no office space allocated to admin support.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">📅</div>
+        <div class="benefit-head">No Downtime Cost</div>
+        <div class="benefit-text">You pay for deliverables and time worked.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">⚖️</div>
+        <div class="benefit-head">No Employment Liability</div>
+        <div class="benefit-text">No disciplinary processes, no redundancy risk, no HR complexity. Engage and disengage cleanly.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">🎓</div>
+        <div class="benefit-head">Fully Trained Already</div>
+        <div class="benefit-text">No onboarding curve. No training budget. I arrive with clinical registration standards already built in.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">📈</div>
+        <div class="benefit-head">Scale Up or Down</div>
+        <div class="benefit-text">Busy quarter? Increase hours. Quiet period? Scale back. You are not locked into a contract headcount.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">🔒</div>
+        <div class="benefit-head">Revenue Protection</div>
+        <div class="benefit-text">Accurate registration reduces claim denials by 20–30%. That is real revenue recovered — not just cost saved.</div>
+      </div>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <p class="sec-body" style="margin-top:3mm;">
+      <strong style="color:var(--gold3);">The bottom line:</strong> a remote medical VA at retainer rates costs a fraction of a full-time hire,
+      delivers the same administrative output, and adds a layer of clinical accuracy that most
+      in-house staff are never trained to maintain. The savings typically cover the engagement
+      cost within the first quarter of improved claims performance alone.
+    </p>
+
+  </div>
+  <div class="inner-footer">
+    <span>Damilola Odubanjo &nbsp;·&nbsp; Medical Virtual Assistant</span>
+    <span>mva.damcey.space &nbsp;·&nbsp; Page 3</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PAGE 4 — SERVICES
+════════════════════════════════════ -->
+<div class="page inner">
+  <div class="inner-topbar"></div>
+  <div class="inner-header">
+    <div class="inner-logo"><strong>Damilola</strong> Odubanjo — MVA Portfolio</div>
+    <div class="page-label">Services &amp; Deliverables</div>
+  </div>
+
+  <div class="inner-body">
+    <div class="sec-eyebrow">What I Do</div>
+    <h2 class="sec-title">Ways I Support Your <em>Operations.</em></h2>
+
+    <div class="service-row">
+      <div class="service-num">01</div>
+      <div>
+        <div class="service-name">Patient &amp; Client Registration — Accuracy &amp; Compliance</div>
+        <div class="service-desc">Systematic patient intake following the 6-identifier verification standard. Every field collected correctly, every mandatory field complete, every numerical entry read back before saving. Directly reduces claim denials and duplicate records.</div>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">02</div>
+      <div>
+        <div class="service-name">Real-Time Insurance Eligibility Verification</div>
+        <div class="service-desc">Verification through payer portals before every encounter — not visual card inspection. Coverage status, effective dates, copay, deductible, network status, and authorisation requirements confirmed and documented with reference numbers.</div>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">03</div>
+      <div>
+        <div class="service-name">Registration Process Audit &amp; Recommendations</div>
+        <div class="service-desc">A structured review of your current intake process against clinical standards. Written findings report delivered within 7 days — covering your error patterns, compliance gaps, and a prioritised action plan. Service used by practices to reduce error rates from 23% to under 5%.</div>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">04</div>
+      <div>
+        <div class="service-name">SOP Development — Scripts, Workflows &amp; Reference Cards</div>
+        <div class="service-desc">Custom registration scripts, 7-step workflow cards, insurance verification checklists, mandatory field reference cards, and pre-save quality check templates — built for your specific clinic, EHR system, and patient population. Ready to deploy from Day 1.</div>
+      </div>
+    </div>
+    <!-- <div class="service-row">
+      <div class="service-num">05</div>
+      <div>
+        <div class="service-name">Caregiver &amp; Staff Onboarding Documentation</div>
+        <div class="service-desc">For caregiving agencies and NHS-adjacent practices: complete onboarding packs, CQC-aligned documentation checklists, compliance file trackers, and shift handover SOPs. Reduces onboarding inconsistency and protects you during inspections.</div>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-num">06</div>
+      <div>
+        <div class="service-name">Ongoing Monthly Quality Monitoring</div>
+        <div class="service-desc">Monthly registration record sample reviews, error pattern reports, SOP updates when payer rules change, and quarterly accuracy scorecards. Keeps your standards from slipping as staff turn over and operations evolve.</div>
+      </div>
+    </div> -->
+
+    <div class="gold-rule"></div>
+    <div class="sec-eyebrow" style="margin-top:3mm;">Tools &amp; Systems</div>
+    <div class="tools-grid">
+      <div class="tool-box"><span>Dr.Chrono EHR</span></div>
+      <div class="tool-box"><span>Simple Practice</span></div>
+      <div class="tool-box"><span>AI Tools</span></div>
+      <div class="tool-box"><span>Kareo / OpenEMR</span></div>
+      <div class="tool-box"><span>Availity Portal</span></div>
+      <div class="tool-box"><span>Zoom / Doxy.me</span></div>
+      <div class="tool-box"><span>Practice Better</span></div>
+      <div class="tool-box"><span>Google Workspace</span></div>
+    </div>
+
+    <div class="tags" style="margin-top:3mm;">
+      <span class="tag">CMS 1500</span>
+      <span class="tag">HIPAA Aware</span>
+      <span class="tag">ICD-10 / CPT</span>
+      <span class="tag">Revenue Cycle</span>
+      <span class="tag">Eastern Standard Time (EST)</span>
+      <!-- <span class="tag">CQC Aligned</span> -->
+      <span class="tag">Remote Ready</span>
+      <span class="tag">Gulf GST Time</span>
+    </div>
+
+  </div>
+  <div class="inner-footer">
+    <span>Damilola Odubanjo &nbsp;·&nbsp; Medical Virtual Assistant</span>
+    <span>mva.damcey.space &nbsp;·&nbsp; Page 4</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PAGE 5 — CREDENTIALS & STANDARDS
+════════════════════════════════════ -->
+<div class="page inner">
+  <div class="inner-topbar"></div>
+  <div class="inner-header">
+    <div class="inner-logo"><strong>Damilola</strong> Odubanjo — MVA Portfolio</div>
+    <div class="page-label">Training, Standards &amp; Credentials</div>
+  </div>
+
+  <div class="inner-body">
+    <div class="sec-eyebrow">My Foundation</div>
+    <h2 class="sec-title">Trained to the Standard. <em>Committed to the Detail.</em></h2>
+    <p class="sec-body" style="max-width:155mm; margin-bottom:5mm;">
+      My credentials are built on the two most respected names in US healthcare administration training.
+      The skills they verify are internationally transferable — applicable to any facility
+      that requires accurate patient documentation and insurance coordination.
+    </p>
+
+    <!-- Training blocks -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:5mm;">
+      <div style="background:var(--ink2); border:1px solid var(--rule); border-top:2px solid var(--gold); padding:5mm;">
+        <div style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:2mm;">MedCerts</div>
+        <div style="font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--white); margin-bottom:2mm;">EHR &amp; Practice Management</div>
+        <div style="font-size:0.63rem; color:var(--muted); line-height:1.6;">Revenue cycle workflow · Patient registration · MPI management · Insurance claim generation · CMS 1500 preparation · EHR simulation · Clinical documentation standards</div>
+        <div style="margin-top:3mm; font-size:0.6rem; color:var(--gold3);">via Coursera · 2026</div>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--rule); border-top:2px solid var(--gold); padding:5mm;">
+        <div style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:2mm;">AAPC</div>
+        <div style="font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--white); margin-bottom:2mm;">Medical Billing Foundations</div>
+        <div style="font-size:0.63rem; color:var(--muted); line-height:1.6;">ICD-10-CM · CPT coding · Insurance claims administration · Billing compliance · CMS 1500 &amp; UB-04 · Denial management fundamentals · Revenue cycle end-to-end</div>
+        <div style="margin-top:3mm; font-size:0.6rem; color:var(--gold3);">via Coursera · 2026</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:5mm;">
+      <div style="background:var(--ink2); border:1px solid var(--rule); border-top:2px solid rgba(201,168,76,0.4); padding:5mm;">
+        <div style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:2mm;">HIPAA</div>
+        <div style="font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--white); margin-bottom:2mm;">Patient Data Privacy &amp; Security</div>
+        <div style="font-size:0.63rem; color:var(--muted); line-height:1.6;">Patient information protection · PHI handling · Data security standards · Breach prevention · International patient data governance</div>
+        <div style="margin-top:3mm; font-size:0.6rem; color:var(--gold3);">Healthcare Compliance Training · 2026</div>
+      </div>
+      <div style="background:var(--ink2); border:1px solid var(--rule); border-top:2px solid rgba(201,168,76,0.4); padding:5mm;">
+        <div style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:2mm;">Coursera</div>
+        <div style="font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--white); margin-bottom:2mm;">Master Patient Registration for Clinic Success</div>
+        <div style="font-size:0.63rem; color:var(--muted); line-height:1.6;">Stopping errors early by first-time accuracy  · Protecting revenue through Accurate registration · Patient-facing and clinical documentation fluency</div>
+        <div style="margin-top:3mm; font-size:0.6rem; color:var(--gold3);">Coursera · 2026</div>
+      </div>
+    </div>
+
+    <div class="gold-rule"></div>
+    <div class="sec-eyebrow" style="margin-top:4mm;">The Three Standards I Work To</div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-top:3mm;">
+      <div style="background:var(--ink3); border:1px solid var(--rule); padding:4mm;">
+        <div style="font-size:0.62rem; font-weight:600; color:var(--gold3); margin-bottom:2mm;">🪪 6-Identifier Standard</div>
+        <div style="font-size:0.6rem; color:var(--muted); line-height:1.6;">Full legal name · Date of birth · Government ID · Insurance policy + group · Residential address · Primary phone. All six. Every patient. No exceptions.</div>
+      </div>
+      <div style="background:var(--ink3); border:1px solid var(--rule); padding:4mm;">
+        <div style="font-size:0.62rem; font-weight:600; color:var(--gold3); margin-bottom:2mm;">📋 7-Step Workflow</div>
+        <div style="font-size:0.6rem; color:var(--muted); line-height:1.6;">Collect · Verify · Enter · Read-back · Insurance · Pre-save check · Patient confirm. Same steps. Same order. Every visit. Consistency eliminates error.</div>
+      </div>
+      <div style="background:var(--ink3); border:1px solid var(--rule); padding:4mm;">
+        <div style="font-size:0.62rem; font-weight:600; color:var(--gold3); margin-bottom:2mm;">🔒 5-Step Verification</div>
+        <div style="font-size:0.6rem; color:var(--muted); line-height:1.6;">Collect card · Access portal · Enter data · Review results · Document + communicate. Real-time portal verification. Not visual card inspection.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="inner-footer">
+    <span>Damilola Odubanjo &nbsp;·&nbsp; Medical Virtual Assistant</span>
+    <span>mva.damcey.space &nbsp;·&nbsp; Page 5</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PAGE 6 — BACK COVER
+════════════════════════════════════ -->
+<div class="page backcover">
+  <div class="bc-top"></div>
+  <div class="bc-corner-tr"></div>
+  <div class="bc-corner-bl"></div>
+  <div class="bc-bg-circle"></div>
+
+  <div class="bc-inner">
+    <div class="bc-eyebrow">Let's Work Together</div>
+    <h2 class="bc-headline">
+      Ready when you are.<br>
+      <em>Wherever you are.</em>
+    </h2>
+    <p class="bc-body">
+      Whether you are a caregiving agency in the UK, an outpatient clinic in Dubai,
+      a medical practice in the US, or any healthcare organisation that needs
+      precise, reliable, remote administrative support — I am available, prepared,
+      and ready to deliver from Day 1.
+    </p>
+    <p class="bc-body" style="margin-bottom:8mm;">
+      No desk required. No onboarding delay. No overhead.
+      Just accurate, professional healthcare administration —
+      exactly when and where you need it.
+    </p>
+
+    <!-- <div class="bc-contacts">
+      <div class="bc-contact-row">
+        <span class="bc-contact-icon">✉</span>
+        <span class="bc-contact-text"><a href="mailto:uche.damilynda@gmail.com">uche.damilynda@gmail.com</a></span>
+      </div>
+      <div class="bc-contact-row">
+        <span class="bc-contact-icon">📱</span>
+        <span class="bc-contact-text"><a href="https://wa.me/2348032476116">WhatsApp</a></span>
+      </div>
+      <div class="bc-contact-row">
+        <span class="bc-contact-icon">🌐</span>
+        <span class="bc-contact-text" > <a href="https://mva.damcey.space/">mva.damcey.space</a></span>
+      </div>
+      <div class="bc-contact-row">
+        <span class="bc-contact-icon">💼</span>
+        <span class="bc-contact-text"><a href="https://www.linkedin.com/in/damilola-tech-med/">LinkedIn</a></span>
+      </div>
+    </div> -->
+
+    <div style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:3mm;">Available On</div>
+    <div class="bc-platforms">
+      <span class="bc-chip"> <a href="https://www.upwork.com/freelancers/~01055a362f94f22e29?mp_source=share">Upwork</a></span>
+      <span class="bc-chip"><a href="https://www.linkedin.com/in/damilola-tech-med/">LinkedIn</a></span>
+      <span class="bc-chip"><a href="https://wa.me/2348032476116">WhatsApp</a></span>
+      <span class="bc-chip"><a href="mailto:uche.damilynda@gmail.com">Email</a></span>
+      <!-- <span class="bc-chip">Skilledup Life</span> -->
+      <span class="bc-chip"><a href="https://mva.damcey.space/">Direct Engagement</a></span>
+    </div>
+
+    <div class="bc-footer">
+      <div class="bc-tagline">"Precision is faster than rework."</div>
+      <div class="bc-name">Damilola Uche L. Odubanjo</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
